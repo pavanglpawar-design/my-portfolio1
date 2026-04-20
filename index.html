@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Lipsa's Dental Clinic | Painless Dentistry in Powai, Mumbai</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0B2545;
+    --sky: #1A6FA8;
+    --sky-light: #3B9ED0;
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --white: #FAFCFF;
+    --off-white: #F4F7FB;
+    --text-dark: #0D1B2A;
+    --text-mid: #3A5068;
+    --text-soft: #7A96AD;
+    --border: #DDE8F2;
+    --whatsapp: #25D366;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(11, 37, 69, 0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201, 168, 76, 0.25);
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+    transition: box-shadow 0.3s;
+  }
+
+  header.scrolled { box-shadow: 0 4px 32px rgba(11,37,69,0.35); }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .logo-icon {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .logo-icon svg { width: 22px; height: 22px; }
+
+  .logo-text { display: flex; flex-direction: column; }
+  .logo-text .clinic-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+  }
+  .logo-text .doctor-name {
+    font-size: 0.65rem;
+    color: var(--gold-light);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  nav { display: flex; align-items: center; gap: 36px; }
+  nav a {
+    color: rgba(250,252,255,0.75);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    transition: color 0.2s;
+    position: relative;
+  }
+  nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--gold);
+    transition: width 0.3s;
+  }
+  nav a:hover { color: var(--white); }
+  nav a:hover::after { width: 100%; }
+
+  .btn-call {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--navy) !important;
+    padding: 10px 22px;
+    border-radius: 6px;
+    font-weight: 600 !important;
+    font-size: 0.82rem !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 14px rgba(201,168,76,0.4);
+  }
+  .btn-call:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(201,168,76,0.55);
+  }
+  .btn-call::after { display: none !important; }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 80px 5% 60px;
+  }
+
+  .hero-bg-arc {
+    position: absolute;
+    top: -200px;
+    right: -200px;
+    width: 700px;
+    height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle at center, rgba(26,111,168,0.22) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  .hero-content { position: relative; z-index: 2; max-width: 560px; }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 100px;
+    padding: 6px 16px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.7s ease both;
+  }
+  .hero-badge span {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+  }
+  .hero-badge .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.7); }
+  }
+
+  .hero-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 5vw, 4.4rem);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 24px;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+  .hero-headline em {
+    font-style: italic;
+    color: var(--gold-light);
+    font-weight: 300;
+  }
+  .hero-headline strong {
+    font-weight: 600;
+    display: block;
+    font-style: normal;
+    color: var(--white);
+  }
+
+  .hero-sub {
+    font-size: 1rem;
+    color: rgba(250,252,255,0.65);
+    line-height: 1.75;
+    max-width: 440px;
+    margin-bottom: 36px;
+    font-weight: 300;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold), #d4aa55);
+    color: var(--navy);
+    padding: 14px 30px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 6px 20px rgba(201,168,76,0.4);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(201,168,76,0.5); }
+
+  .btn-outline {
+    border: 1px solid rgba(250,252,255,0.25);
+    color: var(--white);
+    padding: 14px 30px;
+    border-radius: 8px;
+    font-weight: 400;
+    font-size: 0.88rem;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, border-color 0.2s;
+    background: rgba(255,255,255,0.05);
+  }
+  .btn-outline:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(250,252,255,0.45);
+  }
+
+  .hero-stats {
+    margin-top: 52px;
+    display: flex;
+    gap: 40px;
+    animation: fadeUp 0.8s 0.45s ease both;
+  }
+  .hero-stat {}
+  .hero-stat .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+  .hero-stat .label {
+    font-size: 0.72rem;
+    color: rgba(250,252,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 4px;
+    font-weight: 500;
+  }
+
+  .hero-visual {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: fadeUp 0.9s 0.2s ease both;
+  }
+
+  .hero-card-stack {
+    position: relative;
+    width: 340px;
+    height: 420px;
+  }
+
+  .hero-card {
+    position: absolute;
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 28px;
+  }
+
+  .hc-main {
+    width: 300px;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(26,111,168,0.18);
+    border-color: rgba(26,111,168,0.35);
+  }
+
+  .hc-float {
+    width: 220px;
+    top: 0;
+    right: -20px;
+    animation: float 4s ease-in-out infinite;
+  }
+
+  .hc-float2 {
+    width: 190px;
+    top: 80px;
+    left: -30px;
+    animation: float 5s 1s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  .stars-row {
+    display: flex;
+    gap: 3px;
+    margin-bottom: 10px;
+  }
+  .star { color: var(--gold); font-size: 1rem; }
+
+  .review-text {
+    font-size: 0.82rem;
+    color: rgba(250,252,255,0.8);
+    line-height: 1.55;
+    font-style: italic;
+  }
+  .review-author {
+    font-size: 0.72rem;
+    color: var(--gold-light);
+    margin-top: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .badge-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    color: var(--white);
+    padding: 6px 12px;
+    border-radius: 100px;
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .pill-blue { background: rgba(26,111,168,0.5); }
+  .pill-gold { background: rgba(201,168,76,0.3); color: var(--gold-light); }
+
+  .rating-big {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.2rem;
+    font-weight: 600;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+  .rating-sub {
+    font-size: 0.72rem;
+    color: rgba(250,252,255,0.55);
+    margin-top: 2px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* ─── SECTION COMMONS ─── */
+  section { padding: 90px 5%; }
+
+  .section-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .section-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 2.9rem);
+    font-weight: 400;
+    color: var(--navy);
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .section-heading em { font-style: italic; color: var(--sky); }
+
+  .section-sub {
+    font-size: 0.95rem;
+    color: var(--text-mid);
+    line-height: 1.75;
+    max-width: 540px;
+    font-weight: 300;
+  }
+
+  /* ─── SERVICES ─── */
+  #services { background: var(--off-white); }
+
+  .services-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 40px;
+    margin-bottom: 56px;
+    flex-wrap: wrap;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 24px;
+  }
+
+  .service-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px 28px;
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--sky), var(--gold));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(11,37,69,0.12);
+    border-color: rgba(26,111,168,0.25);
+  }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(26,111,168,0.1), rgba(26,111,168,0.05));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .service-icon svg { width: 26px; height: 26px; }
+
+  .service-tag {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sky);
+    background: rgba(26,111,168,0.08);
+    padding: 3px 10px;
+    border-radius: 100px;
+    margin-bottom: 10px;
+  }
+
+  .service-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+
+  .service-desc {
+    font-size: 0.87rem;
+    color: var(--text-mid);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .service-feature {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sf-tag {
+    font-size: 0.7rem;
+    color: var(--text-soft);
+    padding: 4px 10px;
+    background: var(--off-white);
+    border-radius: 100px;
+    font-weight: 500;
+  }
+
+  /* ─── ABOUT ─── */
+  #about {
+    background: var(--navy);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .about-visual-box {
+    width: 100%;
+    aspect-ratio: 4/5;
+    background: linear-gradient(145deg, rgba(26,111,168,0.2), rgba(11,37,69,0.6));
+    border-radius: 20px;
+    border: 1px solid rgba(201,168,76,0.2);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .about-visual-box .av-inner {
+    text-align: center;
+    padding: 40px;
+  }
+
+  .dr-initials {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+  }
+  .dr-initials span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .dr-name-block {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+  .dr-title-block {
+    font-size: 0.8rem;
+    color: var(--gold-light);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .about-cred {
+    margin-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+  }
+  .cred-tag {
+    font-size: 0.72rem;
+    padding: 5px 12px;
+    border-radius: 100px;
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold-light);
+    background: rgba(201,168,76,0.08);
+    font-weight: 500;
+  }
+
+  .about-float-card {
+    position: absolute;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 12px;
+    padding: 16px 20px;
+  }
+  .afc-bottom {
+    bottom: -20px;
+    right: -20px;
+    width: 160px;
+  }
+  .afc-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+  .afc-label {
+    font-size: 0.7rem;
+    color: rgba(250,252,255,0.6);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 3px;
+    font-weight: 500;
+  }
+
+  .about-content .section-label { color: var(--gold-light); }
+  .about-content .section-heading { color: var(--white); }
+  .about-content .section-heading em { color: var(--sky-light); }
+
+  .about-text {
+    font-size: 0.93rem;
+    color: rgba(250,252,255,0.65);
+    line-height: 1.85;
+    font-weight: 300;
+    margin-bottom: 16px;
+  }
+
+  .about-pillars {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 36px;
+  }
+  .pillar {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .pillar-icon { color: var(--gold); font-size: 1.2rem; margin-bottom: 8px; }
+  .pillar-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+  .pillar-desc {
+    font-size: 0.77rem;
+    color: rgba(250,252,255,0.5);
+    line-height: 1.55;
+    font-weight: 300;
+  }
+
+  /* ─── REVIEWS ─── */
+  #reviews { background: var(--white); }
+
+  .reviews-header { text-align: center; margin-bottom: 60px; }
+  .reviews-header .section-sub { margin: 0 auto; text-align: center; }
+
+  .rating-showcase {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin: 24px 0;
+  }
+  .rating-num-big {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1;
+  }
+  .rating-right {}
+  .rating-stars-big { display: flex; gap: 4px; margin-bottom: 4px; }
+  .rating-stars-big .star { font-size: 1.4rem; }
+  .rating-count {
+    font-size: 0.8rem;
+    color: var(--text-soft);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .keywords-strip {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 60px;
+  }
+  .kw-pill {
+    padding: 8px 18px;
+    border-radius: 100px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    border: 1px solid var(--border);
+    color: var(--text-mid);
+    background: var(--off-white);
+    transition: all 0.2s;
+  }
+  .kw-pill:hover {
+    background: var(--navy);
+    color: var(--white);
+    border-color: var(--navy);
+  }
+  .kw-pill.accent {
+    background: var(--navy);
+    color: var(--white);
+    border-color: var(--navy);
+  }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+  }
+
+  .review-card {
+    background: var(--off-white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .review-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(11,37,69,0.08);
+  }
+
+  .review-card .stars-row { margin-bottom: 14px; }
+  .review-card .review-text {
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    line-height: 1.75;
+    margin-bottom: 18px;
+    font-style: italic;
+    font-weight: 300;
+  }
+  .reviewer-info { display: flex; align-items: center; gap: 12px; }
+  .reviewer-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--sky), var(--navy));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--white);
+    flex-shrink: 0;
+  }
+  .reviewer-name {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--navy);
+  }
+  .reviewer-date {
+    font-size: 0.72rem;
+    color: var(--text-soft);
+    margin-top: 1px;
+  }
+
+  /* ─── CONTACT ─── */
+  #contact { background: var(--off-white); padding-bottom: 0; }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 60px;
+  }
+
+  .contact-info {}
+  .contact-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    margin-bottom: 28px;
+  }
+  .ci-icon {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ci-icon svg { width: 20px; height: 20px; }
+  .ci-text {}
+  .ci-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  .ci-value {
+    font-size: 0.93rem;
+    color: var(--text-dark);
+    font-weight: 500;
+    line-height: 1.5;
+  }
+  .ci-sub {
+    font-size: 0.8rem;
+    color: var(--text-soft);
+    margin-top: 2px;
+  }
+
+  .hours-grid {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .hours-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 16px;
+    font-size: 0.83rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .hours-row:last-child { border-bottom: none; }
+  .hours-row .day { color: var(--text-mid); font-weight: 500; }
+  .hours-row .time { color: var(--navy); font-weight: 600; }
+  .hours-row .closed { color: var(--text-soft); }
+
+  .map-container {
+    width: 100%;
+    height: 360px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .map-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+
+  .map-full {
+    width: 100%;
+    height: 400px;
+    overflow: hidden;
+    position: relative;
+  }
+  .map-full iframe { width: 100%; height: 100%; border: none; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--navy);
+    padding: 48px 5% 32px;
+    border-top: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    flex-wrap: wrap;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    margin-bottom: 32px;
+  }
+
+  .footer-brand .logo-text .clinic-name {
+    font-size: 1.2rem;
+  }
+  .footer-tagline {
+    font-size: 0.82rem;
+    color: rgba(250,252,255,0.45);
+    margin-top: 10px;
+    max-width: 240px;
+    line-height: 1.6;
+  }
+
+  .footer-links { display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a {
+    font-size: 0.85rem;
+    color: rgba(250,252,255,0.6);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--gold-light); }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .footer-copy {
+    font-size: 0.75rem;
+    color: rgba(250,252,255,0.35);
+  }
+  .footer-badges { display: flex; gap: 8px; }
+  .fb-tag {
+    font-size: 0.65rem;
+    padding: 4px 10px;
+    border-radius: 100px;
+    border: 1px solid rgba(201,168,76,0.2);
+    color: rgba(201,168,76,0.6);
+    letter-spacing: 0.06em;
+    font-weight: 500;
+  }
+
+  /* ─── WHATSAPP FLOAT ─── */
+  .wa-float {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .wa-tooltip {
+    background: var(--navy);
+    color: var(--white);
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: 8px;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateX(8px);
+    transition: all 0.25s;
+    pointer-events: none;
+    box-shadow: 0 4px 16px rgba(11,37,69,0.3);
+  }
+  .wa-float:hover .wa-tooltip {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .wa-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--whatsapp);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 24px rgba(37,211,102,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+    animation: waPulse 3s infinite;
+  }
+  .wa-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 10px 32px rgba(37,211,102,0.55);
+  }
+  .wa-btn svg { width: 30px; height: 30px; }
+
+  @keyframes waPulse {
+    0%, 100% { box-shadow: 0 6px 24px rgba(37,211,102,0.4), 0 0 0 0 rgba(37,211,102,0.4); }
+    50% { box-shadow: 0 6px 24px rgba(37,211,102,0.4), 0 0 0 12px rgba(37,211,102,0); }
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    #hero { grid-template-columns: 1fr; padding-top: 100px; }
+    .hero-visual { display: none; }
+    #about { grid-template-columns: 1fr; }
+    .about-visual { display: none; }
+    .contact-grid { grid-template-columns: 1fr; }
+    nav { display: none; }
+    .mobile-menu-btn {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+    }
+    .mobile-menu-btn span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+    }
+  }
+  @media (min-width: 900px) {
+    .mobile-menu-btn { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="mainHeader">
+  <a href="#" class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#0B2545" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2C8 2 5 5 5 9c0 2 .5 3.5 1.5 5L8 20h2l1-4 1 4h2l1.5-6C16.5 12.5 17 11 17 9c0-4-3-7-5-7z"/>
+        <line x1="9" y1="13" x2="15" y2="13" stroke-width="1.5"/>
+      </svg>
+    </div>
+    <div class="logo-text">
+      <span class="clinic-name">Dr. Lipsa's Dental Clinic</span>
+      <span class="doctor-name">Dr. Lipsa Wadhwani &bull; BDS, MDS</span>
+    </div>
+  </a>
+  <nav>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+    <a href="tel:+919930229689" class="btn-call">Call Now</a>
+  </nav>
+  <div class="mobile-menu-btn">
+    <span></span><span></span><span></span>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-arc"></div>
+  <div class="hero-bg-grid"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      <span>Powai's Highest Rated Dental Clinic</span>
+    </div>
+
+    <h1 class="hero-headline">
+      <em>Painless</em> Dentistry,<br>
+      <strong>Redefined.</strong>
+    </h1>
+
+    <p class="hero-sub">
+      Experience gentle, world-class dental care in the heart of Powai. 
+      Dr. Lipsa Wadhwani brings over <strong>8+ years of expertise</strong> and a deeply personal 
+      approach to every smile she transforms.
+    </p>
+
+    <div class="hero-ctas">
+      <a href="https://wa.me/919930229689?text=Hello%20Dr.%20Lipsa%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" class="btn-primary">Book Appointment</a>
+      <a href="#services" class="btn-outline">Explore Services</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="num">5.0</div>
+        <div class="label">Star Rating</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">477+</div>
+        <div class="label">Google Reviews</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">8+</div>
+        <div class="label">Years of Excellence</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-card-stack">
+
+      <div class="hero-card hc-float">
+        <div class="rating-big">5.0</div>
+        <div class="stars-row">
+          <span class="star">&#9733;</span>
+          <span class="star">&#9733;</span>
+          <span class="star">&#9733;</span>
+          <span class="star">&#9733;</span>
+          <span class="star">&#9733;</span>
+        </div>
+        <div class="rating-sub">477+ Reviews</div>
+      </div>
+
+      <div class="hero-card hc-float2">
+        <div class="badge-pill pill-blue" style="margin-bottom:6px;">Painless Treatment</div><br>
+        <div class="badge-pill pill-gold">Gentle Care</div>
+      </div>
+
+      <div class="hero-card hc-main">
+        <div class="review-text">
+          "Absolutely painless! Dr. Lipsa made me feel completely at ease. 
+          The entire root canal was smooth and recovery was incredibly quick."
+        </div>
+        <div class="review-author">Priya M. &mdash; Verified Patient</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header">
+    <div>
+      <div class="section-label reveal">Our Specialisations</div>
+      <h2 class="section-heading reveal">Advanced Care,<br><em>Crafted for You</em></h2>
+    </div>
+    <p class="section-sub reveal">From routine check-ups to complex restorative procedures, every treatment is delivered with precision, warmth, and the latest technology.</p>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--sky)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="2 3"/>
+          <line x1="12" y1="4" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="20"/>
+        </svg>
+      </div>
+      <span class="service-tag">Restorative</span>
+      <div class="service-name">Dental Implants</div>
+      <div class="service-desc">Permanent, natural-looking tooth replacements that restore your smile's full function and aesthetics. Titanium-grade precision for lifelong results.</div>
+      <div class="service-feature">
+        <span class="sf-tag">Same-day consultation</span>
+        <span class="sf-tag">High-grade titanium</span>
+        <span class="sf-tag">Bone-integrated</span>
+      </div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--sky)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/>
+          <circle cx="12" cy="12" r="5"/>
+        </svg>
+      </div>
+      <span class="service-tag">Endodontics</span>
+      <div class="service-name">Root Canal Therapy</div>
+      <div class="service-desc">Completely painless, precision root canal treatment that saves your natural tooth while eliminating infection and discomfort with modern rotary technique.</div>
+      <div class="service-feature">
+        <span class="sf-tag">Rotary technique</span>
+        <span class="sf-tag">Painless procedure</span>
+        <span class="sf-tag">Single/multi visit</span>
+      </div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--sky)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2C7 2 4 6 4 10c0 5 4 10 8 12 4-2 8-7 8-12 0-4-3-8-8-8z"/>
+        </svg>
+      </div>
+      <span class="service-tag">Prosthodontics</span>
+      <div class="service-name">Ceramic Crowns</div>
+      <div class="service-desc">Metal-free, all-ceramic crowns that are indistinguishable from natural teeth. Custom-milled for a perfect fit, shade-matched with surgical accuracy.</div>
+      <div class="service-feature">
+        <span class="sf-tag">Metal-free</span>
+        <span class="sf-tag">Shade-matched</span>
+        <span class="sf-tag">Durable finish</span>
+      </div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--sky)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+      </div>
+      <span class="service-tag">Preventive</span>
+      <div class="service-name">Scaling & Cleaning</div>
+      <div class="service-desc">Professional deep-cleaning and polishing to remove plaque, tartar, and surface stains. The foundation of long-term oral health and a bright smile.</div>
+      <div class="service-feature">
+        <span class="sf-tag">Ultrasonic scaling</span>
+        <span class="sf-tag">Polishing</span>
+        <span class="sf-tag">Gum care</span>
+      </div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--sky)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="8" width="18" height="12" rx="3"/>
+          <path d="M8 8V6a4 4 0 018 0v2"/>
+          <circle cx="12" cy="14" r="2"/>
+        </svg>
+      </div>
+      <span class="service-tag">Cosmetic</span>
+      <div class="service-name">Teeth Whitening</div>
+      <div class="service-desc">Professional-grade whitening treatments for a noticeably brighter, whiter smile in a single visit. Safe, effective, and long-lasting results.</div>
+      <div class="service-feature">
+        <span class="sf-tag">In-office</span>
+        <span class="sf-tag">Take-home kit</span>
+        <span class="sf-tag">Sensitivity-safe</span>
+      </div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--sky)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/>
+        </svg>
+      </div>
+      <span class="service-tag">Orthodontics</span>
+      <div class="service-name">Clear Aligners</div>
+      <div class="service-desc">Discreet, comfortable teeth straightening with virtually invisible aligners. Achieve your perfect smile without the look of traditional braces.</div>
+      <div class="service-feature">
+        <span class="sf-tag">Invisible</span>
+        <span class="sf-tag">Removable</span>
+        <span class="sf-tag">Custom-fit</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-visual">
+    <div class="about-visual-box">
+      <div class="av-inner">
+        <div class="dr-initials"><span>LW</span></div>
+        <div class="dr-name-block">Dr. Lipsa Wadhwani</div>
+        <div class="dr-title-block">BDS &bull; MDS &bull; 8+ Years</div>
+        <div class="about-cred">
+          <span class="cred-tag">Women-Owned</span>
+          <span class="cred-tag">LGBTQ+ Friendly</span>
+          <span class="cred-tag">Family Dentistry</span>
+          <span class="cred-tag">High-Tech Practice</span>
+        </div>
+      </div>
+    </div>
+    <div class="about-float-card afc-bottom">
+      <div class="afc-num">477+</div>
+      <div class="afc-label">5-Star Reviews</div>
+    </div>
+  </div>
+
+  <div class="about-content">
+    <div class="section-label reveal">Meet Your Doctor</div>
+    <h2 class="section-heading reveal">Where <em>Expertise</em><br>Meets Empathy</h2>
+
+    <p class="about-text reveal">
+      Dr. Lipsa Wadhwani is not just a dentist &mdash; she is a calm presence in what can often be an 
+      anxiety-inducing experience. With over <strong style="color:var(--white);">8 years of advanced clinical practice</strong>, 
+      she has built a reputation across Powai and beyond for making every patient feel genuinely heard, 
+      cared for, and comfortable.
+    </p>
+
+    <p class="about-text reveal">
+      Her clinic stands as a testament to her values: cutting-edge technology paired with 
+      old-fashioned warmth. Every procedure, from a simple cleaning to a complex implant, 
+      is approached with meticulous care and a commitment to <strong style="color:var(--white);">zero pain and zero compromise</strong>.
+    </p>
+
+    <div class="about-pillars reveal">
+      <div class="pillar">
+        <div class="pillar-icon">+</div>
+        <div class="pillar-title">Painless by Design</div>
+        <div class="pillar-desc">Advanced anaesthesia and gentle technique ensure every visit is comfortable.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">*</div>
+        <div class="pillar-title">Latest Technology</div>
+        <div class="pillar-desc">Digital X-rays, rotary endodontics, and CAD/CAM ceramic milling.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">~</div>
+        <div class="pillar-title">Inclusive Practice</div>
+        <div class="pillar-desc">A welcoming space for all &mdash; women-led, LGBTQ+ affirming, family-centered.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">#</div>
+        <div class="pillar-title">Personal Touch</div>
+        <div class="pillar-desc">Dr. Lipsa personally oversees every step &mdash; no hand-offs, no shortcuts.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="reviews-header">
+    <div class="section-label">Patient Testimonials</div>
+    <h2 class="section-heading">Words from <em>Real Patients</em></h2>
+    <div class="rating-showcase">
+      <div class="rating-num-big">5.0</div>
+      <div class="rating-right">
+        <div class="rating-stars-big">
+          <span class="star">&#9733;</span>
+          <span class="star">&#9733;</span>
+          <span class="star">&#9733;</span>
+          <span class="star">&#9733;</span>
+          <span class="star">&#9733;</span>
+        </div>
+        <div class="rating-count">477+ Google Reviews</div>
+      </div>
+    </div>
+    <p class="section-sub">The most honest measure of our care is the words of those who have sat in our chair.</p>
+  </div>
+
+  <div class="keywords-strip reveal">
+    <span class="kw-pill accent">Painless Treatment</span>
+    <span class="kw-pill">Quick Recovery</span>
+    <span class="kw-pill">Smooth Procedure</span>
+    <span class="kw-pill">Gentle Care</span>
+    <span class="kw-pill">Personal Touch</span>
+    <span class="kw-pill">Highly Professional</span>
+    <span class="kw-pill">Best in Powai</span>
+    <span class="kw-pill">Anxiety-Free</span>
+    <span class="kw-pill">Thorough Explanation</span>
+    <span class="kw-pill">Clean Clinic</span>
+  </div>
+
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="stars-row">
+        <span class="star">&#9733;</span><span class="star">&#9733;</span>
+        <span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span>
+      </div>
+      <div class="review-text">
+        "I was terrified of root canals but Dr. Lipsa made the entire experience painless and smooth. 
+        She explained each step, kept checking on my comfort, and the recovery was quicker than I ever imagined. 
+        Truly the best dental experience of my life."
+      </div>
+      <div class="reviewer-info">
+        <div class="reviewer-avatar">PM</div>
+        <div>
+          <div class="reviewer-name">Priya M.</div>
+          <div class="reviewer-date">Root Canal Treatment</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card reveal">
+      <div class="stars-row">
+        <span class="star">&#9733;</span><span class="star">&#9733;</span>
+        <span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span>
+      </div>
+      <div class="review-text">
+        "Got my implants done here and the results are incredible &mdash; looks completely natural. 
+        Dr. Lipsa has this rare ability to make you feel at ease immediately. 
+        Her personal touch and attention to detail is unmatched in Mumbai."
+      </div>
+      <div class="reviewer-info">
+        <div class="reviewer-avatar">RS</div>
+        <div>
+          <div class="reviewer-name">Rahul S.</div>
+          <div class="reviewer-date">Dental Implants</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card reveal">
+      <div class="stars-row">
+        <span class="star">&#9733;</span><span class="star">&#9733;</span>
+        <span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span>
+      </div>
+      <div class="review-text">
+        "As someone who has dental anxiety, finding Dr. Lipsa was a game-changer. 
+        The clinic is spotless, the technology is modern, and she is incredibly patient and kind. 
+        My ceramic crown fits perfectly and looks absolutely beautiful."
+      </div>
+      <div class="reviewer-info">
+        <div class="reviewer-avatar">AK</div>
+        <div>
+          <div class="reviewer-name">Anjali K.</div>
+          <div class="reviewer-date">Ceramic Crown</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="section-label reveal">Find Us</div>
+      <h2 class="section-heading reveal">Visit the <em>Clinic</em></h2>
+
+      <div class="contact-item reveal">
+        <div class="ci-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+        </div>
+        <div class="ci-text">
+          <div class="ci-label">Address</div>
+          <div class="ci-value">Shop No. 19, Tara Srishti CHS</div>
+          <div class="ci-sub">Saki Vihar Rd, Powai, Mumbai &mdash; 400 072</div>
+        </div>
+      </div>
+
+      <div class="contact-item reveal">
+        <div class="ci-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/>
+          </svg>
+        </div>
+        <div class="ci-text">
+          <div class="ci-label">Phone / WhatsApp</div>
+          <div class="ci-value">+91 99302 29689</div>
+          <div class="ci-sub">Call or WhatsApp to book an appointment</div>
+        </div>
+      </div>
+
+      <div class="contact-item reveal">
+        <div class="ci-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+        </div>
+        <div class="ci-text">
+          <div class="ci-label">Clinic Hours</div>
+          <div class="hours-grid">
+            <div class="hours-row"><span class="day">Mon &mdash; Sat</span><span class="time">10:00 AM &mdash; 1:30 PM</span></div>
+            <div class="hours-row"><span class="day">Mon &mdash; Sat</span><span class="time">5:00 PM &mdash; 9:00 PM</span></div>
+            <div class="hours-row"><span class="day">Sunday</span><span class="closed">By Appointment Only</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="map-container">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3770.248!2d72.9055!3d19.1136!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c84e1a3a0001%3A0xabcdef!2sTara+Srishti+CHS%2C+Saki+Vihar+Rd%2C+Powai%2C+Mumbai!5e0!3m2!1sen!2sin!4v1"
+          allowfullscreen
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Dr. Lipsa Dental Clinic Location">
+        </iframe>
+      </div>
+      <div style="margin-top:20px; background: var(--white); border:1px solid var(--border); border-radius:12px; padding:20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+        <div>
+          <div style="font-size:0.8rem; font-weight:600; color:var(--navy); margin-bottom:3px;">Ready to book your visit?</div>
+          <div style="font-size:0.78rem; color:var(--text-soft);">Instant WhatsApp confirmation available</div>
+        </div>
+        <a href="https://wa.me/919930229689?text=Hello%20Dr.%20Lipsa%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank"
+          style="background:var(--whatsapp); color:white; text-decoration:none; padding:10px 20px; border-radius:8px; font-size:0.82rem; font-weight:600; display:inline-flex; align-items:center; gap:8px; transition:transform 0.2s; box-shadow:0 4px 14px rgba(37,211,102,0.35);">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp Us
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="logo" style="margin-bottom:12px; display:inline-flex;">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0B2545" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2C8 2 5 5 5 9c0 2 .5 3.5 1.5 5L8 20h2l1-4 1 4h2l1.5-6C16.5 12.5 17 11 17 9c0-4-3-7-5-7z"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="clinic-name">Dr. Lipsa's Dental Clinic</span>
+          <span class="doctor-name">Dr. Lipsa Wadhwani</span>
+        </div>
+      </a>
+      <p class="footer-tagline">Transforming smiles with gentle expertise in Powai, Mumbai since 2016.</p>
+    </div>
+
+    <div>
+      <div style="font-size:0.7rem; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin-bottom:14px;">Navigation</div>
+      <div class="footer-links">
+        <a href="#services">Services</a>
+        <a href="#about">About Dr. Lipsa</a>
+        <a href="#reviews">Patient Reviews</a>
+        <a href="#contact">Contact & Map</a>
+      </div>
+    </div>
+
+    <div>
+      <div style="font-size:0.7rem; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin-bottom:14px;">Contact</div>
+      <div class="footer-links">
+        <a href="tel:+919930229689">+91 99302 29689</a>
+        <a href="https://wa.me/919930229689?text=Hello%20Dr.%20Lipsa%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank">WhatsApp Appointment</a>
+        <a href="#contact">Saki Vihar Rd, Powai</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="footer-copy">&copy; 2026 Dr. Lipsa's Dental Clinic. All rights reserved.</div>
+    <div class="footer-badges">
+      <span class="fb-tag">Women-Owned</span>
+      <span class="fb-tag">LGBTQ+ Friendly</span>
+      <span class="fb-tag">5.0 Stars</span>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/919930229689?text=Hello%20Dr.%20Lipsa%2C%20I%20would%20like%20to%20book%20an%20appointment%20at%20your%20clinic%20in%20Powai." target="_blank" class="wa-float" aria-label="Chat on WhatsApp">
+  <span class="wa-tooltip">Book Appointment</span>
+  <div class="wa-btn">
+    <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </div>
+</a>
+
+<script>
+  // Header scroll effect
+  const header = document.getElementById('mainHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Smooth nav
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
